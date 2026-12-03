@@ -2,6 +2,10 @@
 
 Each release is a git tag `v<version>` matching `release` in `data/game-system.json`, with an entry here. See [docs/data-format.md](docs/data-format.md#releases).
 
+## 2.10.1
+
+* The Ork Boom Kanister's ability reads One Use Only, as printed, in place of One User Only.
+
 ## 2.10.0
 
 * New integrity rule 12 rejects a placeholder faction keyword added by a conditional change, a link's `conditionalKeywords` or a detachment choice's option: a unit names its subfactions before those apply. No data changes.
