@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -201,5 +202,30 @@ func TestDuplicateKeysAreFoundAtAnyDepth(t *testing.T) {
 	want := []string{"/a/0/b", "/c/d"}
 	if strings.Join(duplicates, ",") != strings.Join(want, ",") {
 		t.Errorf("got %v, want %v", duplicates, want)
+	}
+}
+
+func TestKeywordRulesFollowTheSchema(t *testing.T) {
+	schemas := mustCompileSchemas(t)
+	minimal := `{"release": "2.0.0", "detachments": {}, "keywords": %s}`
+	tests := []struct {
+		name     string
+		keywords string
+		valid    bool
+	}{
+		{"a rule", `{"TRANSPORT": {"text": "Carries units."}}`, true},
+		{"lower-case keyword", `{"Transport": {"text": "Carries units."}}`, false},
+		{"no text", `{"TRANSPORT": {}}`, false},
+		{"empty text", `{"TRANSPORT": {"text": ""}}`, false},
+		{"unknown property", `{"TRANSPORT": {"text": "Carries units.", "name": "Transport"}}`, false},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			content := []byte(fmt.Sprintf(minimal, test.keywords))
+			problems := checkFile(schemas.GameSystem, content, &GameSystem{})
+			if isValid := len(problems) == 0; isValid != test.valid {
+				t.Errorf("valid %t, want %t: %v", isValid, test.valid, problems)
+			}
+		})
 	}
 }

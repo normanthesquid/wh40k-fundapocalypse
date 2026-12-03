@@ -185,6 +185,9 @@ func TestIntegrityRules(t *testing.T) {
 			battalion.Abilities = []string{"nope"}
 			dataset.GameSystem.Detachments["battalion"] = battalion
 		}, `battalion/abilities: ability "nope" does not resolve`},
+		{"keyword rule no unit carries", func(dataset *Dataset) {
+			dataset.GameSystem.Keywords = map[string]NamedEntry{"INFANTRI": {}}
+		}, `keywords/INFANTRI: keyword "INFANTRI" is never added`},
 		{"faction keyword no unit carries", func(dataset *Dataset) {
 			dataset.Catalogues[factionID].FactionKeyword = pointer("EXAMPLE CHAPTR")
 		}, `factionKeyword: keyword "EXAMPLE CHAPTR" is never added`},

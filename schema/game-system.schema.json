@@ -25,11 +25,23 @@
          "type": "object",
          "propertyNames": { "$ref": "common.schema.json#/$defs/slug" },
          "additionalProperties": { "$ref": "common.schema.json#/$defs/ability" }
+      },
+      "keywords": {
+         "description": "The rules a keyword carries, keyed by the keyword as datasheets write it, e.g. `TRANSPORT`.",
+         "type": "object",
+         "propertyNames": { "$ref": "common.schema.json#/$defs/keyword" },
+         "additionalProperties": { "$ref": "#/$defs/keywordRule" }
       }
    },
    "required": ["release", "detachments"],
    "additionalProperties": false,
    "$defs": {
+      "keywordRule": {
+         "type": "object",
+         "properties": { "text": { "type": "string", "minLength": 1 } },
+         "required": ["text"],
+         "additionalProperties": false
+      },
       "slotLimit": {
          "type": "object",
          "properties": {

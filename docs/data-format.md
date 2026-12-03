@@ -56,6 +56,8 @@ A choice without `fillsPlaceholder`, such as Agents of the Imperium's Faction Fi
 
 Keywords are written in capitals (`INFANTRY`, `COMMANDER (T'AU)`) and match exactly; the schema rejects lower case, so `Infantry` can't silently become a second keyword.
 
+`game-system.json`'s `keywords` gives the rules a keyword carries, keyed by the keyword itself, e.g. `"TRANSPORT": { "text": "…" }`. Only keywords with rules of their own are listed; a unit's name keywords are not.
+
 Lists whose order is shown to players, such as option groups and the options in a group, are arrays in display order. Maps keyed by slug (datasheets, weapons, abilities) carry no meaningful order.
 
 ## Typed values
@@ -111,7 +113,7 @@ JSON Schema checks each file's shape. These rules span entries or files, so `val
 2. Every reference resolves. A `catalogue-id/` reference only points into an imported catalogue; `imports` only names `kind: Library` catalogues that exist; a catalogue's `id` matches its file name.
 3. `datasheetLinks`, `detachmentChoices` and `detachmentAbilities` appear only in `kind: Faction` catalogues, every one of which has a `factionKeyword`, and a `datasheetLinks` target is a library datasheet.
 4. Count targets resolve: a `Detachment` names a game-system detachment; a `DetachmentChoice` names an option of some `detachmentChoices` entry; an `Option` names an option of its datasheet (or of `datasheet`, when given); an `OptionGroup` names an option group of its datasheet; `PrimaryFaction` names a `kind: Faction` catalogue.
-5. Every keyword used in a count target or as a `factionKeyword` is a keyword some datasheet, option, link or choice actually adds, which catches typos.
+5. Every keyword used in a count target, as a `factionKeyword` or as a key of `keywords` is a keyword some datasheet, option, link or choice actually adds, which catches typos.
 6. An option group's `default` is one of its options, and its `minimum` is no more than its options' `maximum`s add up to (any option without a fixed `maximum` lifts the cap). A group bound written as a limit always has terms, so it depends on the unit and is not compared.
 7. `removesWeapons` only names weapons the datasheet carries, another of its options adds, or a conditional change adds, and `profileChange.profile` names one of the datasheet's profiles, including those its options add.
 8. `minimum` ≤ `maximum` wherever both appear, including movement ranges. A slot limit is compared only when its `maximum` has no `terms`, since a growing maximum depends on the army.

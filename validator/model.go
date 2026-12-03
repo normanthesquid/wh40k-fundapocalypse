@@ -252,6 +252,7 @@ type GameSystem struct {
 	Detachments     map[string]Detachment `json:"detachments"`
 	Abilities       map[string]NamedEntry `json:"abilities"`
 	WarmasterTraits map[string]NamedEntry `json:"warmasterTraits"`
+	Keywords        map[string]NamedEntry `json:"keywords"`
 }
 
 type Dataset struct {

@@ -76,5 +76,10 @@
          "name": "Deep Strike",
          "text": "During deployment, this unit can be set up in Tactical Reserves instead of being set up on the battlefield. When this unit arrives as reinforcements, set it up anywhere on the battlefield that is more than 9\" from any enemy units. No more than half the total number of units in your army can be set up in Tactical Reserves, even if every unit in your army has this ability."
       }
+   },
+   "keywords": {
+      "CHARACTER": {
+         "text": "A LIGHT CHARACTER is an obscured target unless it is the closest enemy unit to the firing unit. A Commander with this keyword becomes a WARLORD, except in an Ad Hoc Detachment."
+      }
    }
 }
