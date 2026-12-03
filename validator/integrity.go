@@ -32,6 +32,9 @@ func (check *checker) checkGameSystem() {
 	where := scope{location: gameSystemFileName}
 	check.checkUniqueSlugs(where, sortedKeys(gameSystem.Detachments), sortedKeys(gameSystem.Abilities),
 		sortedKeys(gameSystem.WarmasterTraits))
+	for _, keyword := range sortedKeys(gameSystem.Keywords) {
+		check.useKeyword(where.at("keywords/%s", keyword), keyword)
+	}
 	detachmentAtOrder := map[int]string{}
 	for _, slug := range sortedKeys(gameSystem.Detachments) {
 		detachment := gameSystem.Detachments[slug]
