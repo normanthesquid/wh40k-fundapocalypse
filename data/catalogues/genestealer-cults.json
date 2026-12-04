@@ -2294,6 +2294,7 @@
             "SECTOR MECHANICUS",
             "TECTONIC FRAGDRILL"
          ],
+         "printsNoProfiles": true,
          "factionKeywords": [
             "TYRANIDS",
             "GENESTEALER CULTS"

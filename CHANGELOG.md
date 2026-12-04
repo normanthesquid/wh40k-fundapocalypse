@@ -2,6 +2,11 @@
 
 Each release is a git tag `v<version>` matching `release` in `data/game-system.json`, with an entry here. See [docs/data-format.md](docs/data-format.md#releases).
 
+## 2.13.0
+
+* A datasheet with no stat line says so with `printsNoProfiles`; every other datasheet must have `profiles`. The seven terrain features that print none are marked: the Tectonic Fragdrill, Sacristan Forgeshrine, Feculent Gnarlmaw, Skull Altar, Mekboy Workshop, Aegis Defense Line and Imperial Defence Line.
+* New integrity rule 13 rejects a unit a faction fields with no Faction keyword, and new rule 14 rejects a library datasheet no faction links. No other data changes.
+
 ## 2.12.0
 
 * The Space Marines library's Land Raider, Land Raider Crusader, Land Raider Redeemer, Land Raider Helios, Land Raider Prometheus, Land Raider Achilles, Relic Land Raider Proteus, Rhino, Razorback, Drop Pod, Land Speeder Storm, Repulsor, Repulsor Executioner, Terrax-pattern Termite Assault Drill, Relic Spartan Assault Tank and Relic Mastodon Super-heavy Siege Transport are removed, and so are the Chaos Space Marines library's Chaos Lord and Hellforged Rapier Battery. No faction linked them; Adeptus Astartes and Heretic Astartes have their own datasheets for all of them.

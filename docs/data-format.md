@@ -104,7 +104,7 @@ A detachment's `order` is where it comes in the rulebook's list of detachments, 
 
 A detachment with `unitsShareFaction` requires all its units to be from the same Faction, as the rulebook's Factions section explains: the list picks one Faction keyword for the detachment, such as IMPERIUM, ADEPTUS ASTARTES or SALAMANDERS, and every unit has it. A Faction catalogue's `factionKeyword` is that faction's own keyword, such as BLOOD ANGELS, which a builder offers first. Super-heavy Auxiliary, Fortification Network and Ad Hoc leave `unitsShareFaction` out, so their units may mix Factions.
 
-An option with `requiredWhen` must be taken while that condition holds, e.g. the Mark of Khorne once the detachment has chosen Khorne. An option that adds a model with its own characteristics lists it in `addsProfiles`; `profileChanges` may name it. A datasheet with no stat line at all leaves `profiles` out; that is right only where the official datasheet prints none, as for terrain features such as the Aegis Defence Line.
+An option with `requiredWhen` must be taken while that condition holds, e.g. the Mark of Khorne once the detachment has chosen Khorne. An option that adds a model with its own characteristics lists it in `addsProfiles`; `profileChanges` may name it. Every datasheet has `profiles`, except one marked `printsNoProfiles`, which leaves them out because the official datasheet prints no stat line, as for terrain features such as the Aegis Defence Line.
 
 ## Integrity rules
 
@@ -122,6 +122,8 @@ JSON Schema checks each file's shape. These rules span entries or files, so `val
 10. Each placeholder faction keyword a faction's units carry is filled by exactly one of its detachment choices, and each choice's placeholder is carried by one of its units. Every option of a subfaction choice names a `keyword`, unique in the catalogue; no other choice's option does, and only an open subfaction choice may have no options. Choices sharing an `alternativeGroup` are at least two. No condition counts a subfaction choice's option (`DetachmentChoice`); it counts the option's keyword in the unit instead.
 11. No two detachments share an `order`.
 12. Only a datasheet, its link's `addsFactionKeywords` or one of its options adds a placeholder faction keyword. A unit names its subfactions before conditional changes, a link's `conditionalKeywords` and detachment choices apply, so a placeholder one of those added could never be named.
+13. Every unit a Faction catalogue fields has a Faction keyword: each of its own datasheets, and each `datasheetLinks` entry through the library datasheet's `factionKeywords` or the link's `addsFactionKeywords`.
+14. Every library datasheet is the target of some faction's `datasheetLinks`, since a library fields no units by itself.
 
 ## Releases
 

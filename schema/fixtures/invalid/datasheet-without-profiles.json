@@ -1,0 +1,14 @@
+{
+   "id": "bad",
+   "name": "Bad",
+   "kind": "Faction",
+   "factionKeyword": "BAD",
+   "datasheets": {
+      "unit": {
+         "name": "Unit",
+         "battlefieldRole": "Elites",
+         "cost": 1,
+         "keywords": []
+      }
+   }
+}

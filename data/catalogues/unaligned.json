@@ -13,6 +13,7 @@
             "HEAVY",
             "AEGIS DEFENCE LINE"
          ],
+         "printsNoProfiles": true,
          "factionKeywords": [
             "UNALIGNED"
          ],
@@ -187,6 +188,7 @@
             "WALL OF MARTYRS",
             "IMPERIAL DEFENCE LINE"
          ],
+         "printsNoProfiles": true,
          "factionKeywords": [
             "UNALIGNED"
          ],

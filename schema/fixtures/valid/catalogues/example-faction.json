@@ -29,6 +29,12 @@
                }
             }
          ]
+      },
+      "example-defence-line": {
+         "datasheet": "example-library/example-defence-line",
+         "addsFactionKeywords": [
+            "EXAMPLE CHAPTER"
+         ]
       }
    },
    "detachmentChoices": {

@@ -6,12 +6,13 @@ import (
 )
 
 const (
-	agentsID     = "agents-of-the-imperium"
-	inquisitorID = "inquisitor"
-	factionID    = "example-faction"
-	libraryID    = "example-library"
-	squadID      = "example-squad"
-	hostID       = "example-host"
+	agentsID      = "agents-of-the-imperium"
+	inquisitorID  = "inquisitor"
+	factionID     = "example-faction"
+	libraryID     = "example-library"
+	squadID       = "example-squad"
+	hostID        = "example-host"
+	defenceLineID = "example-defence-line"
 )
 
 func loadValidDataset(t *testing.T) *Dataset {
@@ -570,6 +571,26 @@ func TestIntegrityRules(t *testing.T) {
 		{"library importing itself", func(dataset *Dataset) {
 			dataset.Catalogues[libraryID].Imports = []string{libraryID}
 		}, "a catalogue does not import itself"},
+		{"faction datasheet without a Faction keyword", func(dataset *Dataset) {
+			editInquisitor(dataset, func(inquisitor *Datasheet) { inquisitor.FactionKeywords = nil })
+		}, `agents-of-the-imperium.json/datasheets/inquisitor: a faction's datasheet has no Faction keyword`},
+		{"library datasheet without a Faction keyword its link adds", func(dataset *Dataset) {
+			link := dataset.Catalogues[factionID].DatasheetLinks[defenceLineID]
+			link.AddsFactionKeywords = nil
+			dataset.Catalogues[factionID].DatasheetLinks[defenceLineID] = link
+		}, `datasheetLinks/example-defence-line: neither the link nor "example-library/example-defence-line" adds a Faction keyword`},
+		{"library datasheet's own Faction keyword is enough", func(dataset *Dataset) {
+			library := dataset.Catalogues[libraryID]
+			defenceLine := library.Datasheets[defenceLineID]
+			defenceLine.FactionKeywords = []string{"EXAMPLE CHAPTER"}
+			library.Datasheets[defenceLineID] = defenceLine
+			link := dataset.Catalogues[factionID].DatasheetLinks[defenceLineID]
+			link.AddsFactionKeywords = nil
+			dataset.Catalogues[factionID].DatasheetLinks[defenceLineID] = link
+		}, ""},
+		{"library datasheet no faction links", func(dataset *Dataset) {
+			delete(dataset.Catalogues[factionID].DatasheetLinks, defenceLineID)
+		}, `example-library.json/datasheets/example-defence-line: no faction's datasheetLinks fields this library datasheet`},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
@@ -620,8 +641,15 @@ func TestBrokenLinkIsReportedOnce(t *testing.T) {
 		Ability:       "example-rally",
 		AvailableWhen: count(CountTarget{Kind: CountTargetKindDatasheet, Datasheet: pointer(squadID)}),
 	}
-	if problems := checkIntegrity(dataset, nil); len(problems) != 1 {
-		t.Fatalf("want one problem, got %v", problems)
+	// The library datasheet the link no longer fields is a separate problem (rule 14).
+	brokenReferenceProblems := 0
+	for _, problem := range checkIntegrity(dataset, nil) {
+		if strings.Contains(problem, libraryID+"/nope") {
+			brokenReferenceProblems++
+		}
+	}
+	if brokenReferenceProblems != 1 {
+		t.Fatalf("want one problem naming the broken reference, got %d", brokenReferenceProblems)
 	}
 }
 

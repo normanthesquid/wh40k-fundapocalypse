@@ -290,6 +290,7 @@
             "SECTOR MECHANICUS",
             "SACRISTAN FORGESHRINE"
          ],
+         "printsNoProfiles": true,
          "factionKeywords": [
             "IMPERIAL KNIGHTS",
             "IMPERIUM"

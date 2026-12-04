@@ -11,6 +11,7 @@
          "keywords": [
             "HEAVY"
          ],
+         "printsNoProfiles": true,
          "requiredInDetachment": {
             "minimum": 1,
             "when": {
