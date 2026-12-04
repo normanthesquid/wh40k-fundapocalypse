@@ -1,6 +1,6 @@
 {
    "$schema": "../schema/game-system.schema.json",
-   "release": "2.11.0",
+   "release": "2.11.1",
    "detachments": {
       "ad-hoc": {
          "name": "Ad Hoc Detachment",
@@ -903,13 +903,13 @@
          "text": "Attacks against this unit wound using the weapon's SAT characteristic."
       },
       "SUPER-HEAVY": {
-         "text": "Attacks against this unit wound using the weapon's SAT characteristic. Its damage is resolved before other units'. It can shoot while enemy units are in base contact with it, including at them, and can be targeted while in base contact with enemy units. In a Detachment carrying out an Aimed Fire or Advance order, it can make one Shoot action and one Fight action. When it is destroyed, roll one D12: on a 10+, place one blast marker next to every unit within 6\" that is not SUPER-HEAVY. If it is a TRANSPORT, embarked units disembark first."
+         "text": "Attacks against it use the weapon's SAT.\nIts damage is resolved before other units'.\nIt can shoot while enemy units are in base contact with it, including at them, and can be targeted while in base contact with enemy units.\nUnder an Aimed Fire or Advance order, it can make one Shoot and one Fight action.\nWhen it's destroyed, roll a D12. On a 10+, place a blast marker next to every non-SUPER-HEAVY unit within 6\". Embarked units disembark first."
       },
       "TITANIC": {
          "text": "This unit can make Shoot and Fight actions in a turn it Falls Back."
       },
       "INFANTRY": {
-         "text": "This unit can garrison Defensible Terrain. It is an obscured target while wholly within 3\" of an Obstacle, if the attacker is closer to the Obstacle than to it."
+         "text": "Can garrison Defensible Terrain.\nObscured while wholly within 3\" of an Obstacle, if the attacker is closer to the Obstacle than to it."
       },
       "VEHICLE": {
          "text": "A unit classification that many Command Assets check."
@@ -918,19 +918,19 @@
          "text": "A unit classification that many Command Assets check."
       },
       "CHARACTER": {
-         "text": "A LIGHT CHARACTER is an obscured target unless it is the closest enemy unit to the firing unit. A Commander with this keyword becomes a WARLORD, except in an Ad Hoc Detachment."
+         "text": "A LIGHT CHARACTER is an obscured target unless it's the closest enemy unit to the firing unit.\nA Commander with this keyword becomes a WARLORD, except in an Ad Hoc Detachment."
       },
       "FLY": {
-         "text": "When this unit makes a Move action, its models can move across models and terrain as if they were not there, ignoring vertical distance, but cannot end on top of another model. It can make Shoot and Fight actions in a turn it Falls Back."
+         "text": "Moves across models and terrain, ignoring vertical distance, but can't end on top of a model.\nCan make Shoot and Fight actions in a turn it Falls Back."
       },
       "AIRCRAFT": {
-         "text": "Each Move action, this model must move at least the first value of its Move characteristic, or it is destroyed. Base contact with AIRCRAFT does not hold units in place, and AIRCRAFT are not held in place by it. It can shoot while enemy units are in base contact with it, and can be targeted while in base contact with enemy units."
+         "text": "Each Move action, it must move at least the first Move value, or it's destroyed.\nBase contact with it doesn't hold units in place, and it isn't held in place itself.\nIt can shoot while enemy units are in base contact with it, and can be targeted while in base contact with enemy units."
       },
       "TRANSPORT": {
-         "text": "Other units can embark within this unit, up to the capacity on its datasheet. A unit that ends a Move action wholly within 6\" of it can embark, resolving its blast markers first; embarked units can do nothing but disembark. To disembark, a unit makes a Move action before the TRANSPORT moves that phase and is set up wholly within 6\" of it; it cannot move further that phase but can make other actions. A unit whose Detachment is carrying out an Aimed Fire order cannot disembark. A unit cannot embark and disembark in the same turn. If the TRANSPORT is destroyed, embarked units disembark, and each rolls one D6: on a 1, place one blast marker next to it; a unit that cannot disembark is destroyed."
+         "text": "Carries other units, up to the capacity on its datasheet.\nEmbark: a unit that ends a Move action wholly within 6\" of it can embark, after resolving its own blast markers.\nEmbarked units can do nothing but disembark.\nDisembark: a Move action made before the TRANSPORT moves this phase. Set the unit up wholly within 6\"; it can't move further, but can take other actions.\nA unit can't disembark while its Detachment is on an Aimed Fire order.\nA unit can't embark and disembark in the same turn.\nIf the TRANSPORT is destroyed: embarked units disembark, and each rolls a D6, getting a blast marker on a 1. A unit that can't disembark is destroyed."
       },
       "BUILDING": {
-         "text": "A Fortification that blocks movement and visibility, and can be chosen as the target of an attack. It can shoot while enemy units are in base contact with it, including at them, and can be targeted while in base contact with enemy units."
+         "text": "A Fortification that blocks movement and visibility, and can be attacked.\nIt can shoot while enemy units are in base contact with it, including at them, and can be targeted while in base contact with enemy units."
       },
       "PSYKER": {
          "text": "A unit classification that many Command Assets check."

@@ -56,7 +56,8 @@ A choice without `fillsPlaceholder`, such as Agents of the Imperium's Faction Fi
 
 Keywords are written in capitals (`INFANTRY`, `COMMANDER (T'AU)`) and match exactly; the schema rejects lower case, so `Infantry` can't silently become a second keyword.
 
-`game-system.json`'s `keywords` gives the rules a keyword carries, keyed by the keyword itself, e.g. `"TRANSPORT": { "text": "…" }`. Only keywords with rules of their own are listed; a unit's name keywords are not.
+`game-system.json`'s `keywords` gives the rules a keyword carries, keyed by the keyword itself, e.g. `"TRANSPORT": { "text": "…" }`. Only keywords with rules of their own are listed; a unit's name keywords are not. A rule with several parts gives each its own line, separated by `
+`, so a reader can show them as a list.
 
 Lists whose order is shown to players, such as option groups and the options in a group, are arrays in display order. Maps keyed by slug (datasheets, weapons, abilities) carry no meaningful order.
 
