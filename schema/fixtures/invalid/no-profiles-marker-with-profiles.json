@@ -1,0 +1,16 @@
+{
+   "id": "bad",
+   "name": "Bad",
+   "kind": "Faction",
+   "factionKeyword": "BAD",
+   "datasheets": {
+      "unit": {
+         "name": "Unit",
+         "battlefieldRole": "Fortification",
+         "cost": 1,
+         "keywords": [],
+         "printsNoProfiles": true,
+         "profiles": [{ "name": "Unit", "movement": { "kind": "Immobile" }, "wounds": 1, "save": 4 }]
+      }
+   }
+}

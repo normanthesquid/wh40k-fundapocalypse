@@ -109,7 +109,7 @@
                "uniqueItems": true
             },
             "profiles": {
-               "description": "The unit's stat lines. Absent only where the official datasheet prints none, such as a terrain feature.",
+               "description": "The unit's stat lines. Required unless `printsNoProfiles` says the official datasheet prints none.",
                "type": "array",
                "items": { "$ref": "common.schema.json#/$defs/modelProfile" },
                "minItems": 1
@@ -172,10 +172,17 @@
             "beginsAsCommander": {
                "description": "The unit is its detachment's Commander whatever the Leadership of the others, e.g. a Tomb Ziggurat.",
                "const": true
+            },
+            "printsNoProfiles": {
+               "description": "The official datasheet prints no stat line, as for a terrain feature such as the Aegis Defence Line, so `profiles` is left out.",
+               "const": true
             }
          },
          "required": ["name", "battlefieldRole", "cost", "keywords"],
-         "additionalProperties": false
+         "additionalProperties": false,
+         "if": { "required": ["printsNoProfiles"] },
+         "then": { "not": { "required": ["profiles"] } },
+         "else": { "required": ["profiles"] }
       },
       "datasheetLink": {
          "type": "object",

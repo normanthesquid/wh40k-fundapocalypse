@@ -5053,6 +5053,7 @@
          "keywords": [
             "FECULENT GNARLMAW"
          ],
+         "printsNoProfiles": true,
          "factionKeywords": [
             "CHAOS",
             "NURGLE",
@@ -5098,6 +5099,7 @@
          "keywords": [
             "SKULL ALTAR"
          ],
+         "printsNoProfiles": true,
          "factionKeywords": [
             "CHAOS",
             "KHORNE",

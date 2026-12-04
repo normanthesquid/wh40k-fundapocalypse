@@ -14,6 +14,7 @@ func checkIntegrity(dataset *Dataset, expectedRelease *string) []string {
 	for _, catalogueID := range sortedKeys(dataset.Catalogues) {
 		check.checkCatalogue(catalogueID, dataset.Catalogues[catalogueID])
 	}
+	check.checkLibraryDatasheetsLinked()
 	for _, keyword := range sortedKeys(check.usedKeywords) {
 		if !check.addedKeywords[keyword] {
 			for _, location := range check.usedKeywords[keyword] {
@@ -100,6 +101,7 @@ func (check *checker) checkCatalogue(catalogueID string, catalogue *Catalogue) {
 	}
 	if catalogue.Kind == CatalogueKindFaction {
 		check.checkSubfactions(where, catalogue)
+		check.checkFactionKeywords(where, catalogue)
 	}
 	if catalogue.FactionKeyword != nil {
 		check.useKeyword(where.at("factionKeyword"), *catalogue.FactionKeyword)

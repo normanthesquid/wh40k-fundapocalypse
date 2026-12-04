@@ -1,0 +1,14 @@
+{
+   "id": "bad",
+   "name": "Bad",
+   "kind": "Faction",
+   "factionKeyword": "BAD",
+   "datasheets": {
+      "unit": {
+         "name": "Unit",
+         "cost": 1,
+         "keywords": [],
+         "profiles": [{ "name": "Unit", "movement": { "kind": "Immobile" }, "wounds": 1, "save": 4 }]
+      }
+   }
+}
