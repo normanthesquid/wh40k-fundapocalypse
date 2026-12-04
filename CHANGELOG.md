@@ -2,6 +2,10 @@
 
 Each release is a git tag `v<version>` matching `release` in `data/game-system.json`, with an entry here. See [docs/data-format.md](docs/data-format.md#releases).
 
+## 2.11.1
+
+* The SUPER-HEAVY, TRANSPORT, AIRCRAFT, FLY, CHARACTER, INFANTRY and BUILDING keyword rules are split into short parts, one per line, so each reads as a list. The rules are unchanged.
+
 ## 2.11.0
 
 * `game-system.json` gains `keywords`: the rules a keyword carries, keyed by the keyword. It covers LIGHT, HEAVY, SUPER-HEAVY, TITANIC, INFANTRY, VEHICLE, MONSTER, CHARACTER, FLY, AIRCRAFT, TRANSPORT, BUILDING and PSYKER, from the Apocalypse Field Manual. Integrity rule 5 now also checks that each of these keys is a keyword some unit carries.
